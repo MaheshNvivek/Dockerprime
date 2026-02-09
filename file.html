@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Docker Prime</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --prime-blue:#0f79af;
+  --dark:#0f171e;
+  --card:#141e30;
+  --glass:rgba(255,255,255,0.08);
+}
+
+* { box-sizing:border-box; margin:0; padding:0; font-family:Inter; }
+
+body {
+  background: radial-gradient(circle at top, #1b2a3a, #000);
+  color:#fff;
+}
+
+/* HEADER */
+header {
+  position:sticky; top:0;
+  background:rgba(15,23,30,.9);
+  backdrop-filter: blur(10px);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:18px 40px;
+  z-index:100;
+}
+
+header h1 span { color:#ffd700; }
+header input {
+  background:var(--glass);
+  border:none;
+  padding:10px 15px;
+  color:#fff;
+  border-radius:20px;
+  width:220px;
+}
+
+/* STATS */
+.stats {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:20px;
+  padding:40px;
+}
+
+.stat {
+  background:linear-gradient(145deg,#1b2631,#0f171e);
+  border-radius:18px;
+  padding:25px;
+  box-shadow:0 15px 30px rgba(0,0,0,.5);
+  animation:fadeUp .8s ease;
+}
+
+.stat h3 { color:#0f79af; font-size:14px; }
+.stat h2 { font-size:34px; margin-top:8px; }
+
+/* SECTION */
+.section {
+  padding:0 40px;
+}
+
+.section h2 {
+  margin:30px 0 20px;
+  border-left:4px solid var(--prime-blue);
+  padding-left:12px;
+}
+
+/* CARDS */
+.cards {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+  gap:30px;
+}
+
+.card {
+  background:var(--card);
+  border-radius:20px;
+  overflow:hidden;
+  box-shadow:0 20px 40px rgba(0,0,0,.6);
+  transition:.4s;
+}
+
+.card:hover { transform:translateY(-10px) scale(1.02); }
+
+.card-head {
+  background:linear-gradient(135deg,#0f79af,#00c6ff);
+  padding:18px;
+  font-weight:700;
+}
+
+.card-body {
+  padding:20px;
+  color:#ddd;
+}
+
+.badge {
+  display:inline-block;
+  padding:6px 14px;
+  border-radius:20px;
+  font-size:12px;
+  font-weight:600;
+}
+
+.run { background:#1dd1a1; color:#000; }
+.stop { background:#ff6b6b; color:#000; }
+
+/* BUTTONS */
+.actions {
+  margin-top:15px;
+  display:flex;
+  gap:10px;
+}
+
+button {
+  flex:1;
+  border:none;
+  padding:10px;
+  border-radius:14px;
+  cursor:pointer;
+  font-weight:600;
+}
+
+.start { background:#1dd1a1; }
+.stopBtn { background:#ff6b6b; }
+.logs { background:#576574; color:#fff; }
+
+/* FOOTER */
+footer {
+  margin-top:60px;
+  text-align:center;
+  padding:25px;
+  color:#aaa;
+  background:#0f171e;
+}
+
+/* ANIM */
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(20px); }
+  to { opacity:1; transform:translateY(0); }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Docker <span>Prime</span></h1>
+  <input placeholder="Search containers…" />
+</header>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat"><h3>Total Containers</h3><h2 id="tc">12</h2></div>
+  <div class="stat"><h3>Running</h3><h2 id="run">8</h2></div>
+  <div class="stat"><h3>Images</h3><h2>21</h2></div>
+  <div class="stat"><h3>Volumes</h3><h2>5</h2></div>
+</div>
+
+<!-- CONTAINERS -->
+<div class="section">
+<h2>🔥 Featured Containers</h2>
+
+<div class="cards">
+
+  <div class="card">
+    <div class="card-head">Apache Web</div>
+    <div class="card-body">
+      Image: maheshnvivek/apache2<br>
+      Port: 8080 → 80<br><br>
+      <span class="badge run">RUNNING</span>
+      <div class="actions">
+        <button class="stopBtn">Stop</button>
+        <button class="logs">Logs</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">Nginx Proxy</div>
+    <div class="card-body">
+      Image: nginx:latest<br>
+      Port: 80 → 80<br><br>
+      <span class="badge run">RUNNING</span>
+      <div class="actions">
+        <button class="stopBtn">Stop</button>
+        <button class="logs">Logs</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">Jenkins CI</div>
+    <div class="card-body">
+      Image: jenkins/jenkins:lts<br>
+      Port: 8081 → 8080<br><br>
+      <span class="badge stop">STOPPED</span>
+      <div class="actions">
+        <button class="start">Start</button>
+        <button class="logs">Logs</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<footer>
+© 2026 Docker Prime Pro | Built by Mahesh 🚀
+</footer>
+
+<script>
+// Fake live counter animation
+let run = 8;
+setInterval(()=>{
+  document.getElementById("run").innerText = run;
+},2000);
+</script>
+
+</body>
+</html>
